@@ -1,9 +1,9 @@
 # Important information for Deadline 1
 
-
-:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 1** *(see course information at [Lovelace](http://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/))*
+:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 1** _(see course information at [Lovelace](http://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/))_
 
 ---
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
@@ -38,7 +38,9 @@ You can get a maximum of 5 points after completing this Chapter. More detailed e
 ---
 
 # RESTful API description
+
 ## Overview
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
@@ -48,9 +50,9 @@ You can get a maximum of 5 points after completing this Chapter. More detailed e
 
 Describe the API you are going to implement. Also describe the larger imaginary architecture that would exist around that API - while you do not need to implement these other components, they will be helpful in imagining context for your API. Your API will be a component that stores, and offers an interface to, some important data in the larger ecosystem. Think about a larger system, and then take out one key piece to examine - this will be your API.
 
-Describe the API briefly and comment what is the main functionality that it exposes. Focus in the API not in any specific application that is using this API. Take into account that in the end, a WEB API is an encapsulated functionality as well as the interface to access that functionality. Remember that your API is just one part of a larger machine. It does not need to do everything. There will be other components in the system to do those things. This course focuses on creating a small API in detail - thinking too big from the start will drown you in work later. 
+Describe the API briefly and comment what is the main functionality that it exposes. Focus in the API not in any specific application that is using this API. Take into account that in the end, a WEB API is an encapsulated functionality as well as the interface to access that functionality. Remember that your API is just one part of a larger machine. It does not need to do everything. There will be other components in the system to do those things. This course focuses on creating a small API in detail - thinking too big from the start will drown you in work later.
 
-A really short version of an overview for the RESTful Web API could be: 
+A really short version of an overview for the RESTful Web API could be:
 
 <em>“The discussion forum Web API offers different functionalities to structure non-real-time conversations among the people of a group about topics they are interested in certain topic. Messages are grouped in Threads, that at the same time are grouped in Topics. The messages are accessible to anyone, but posts can only be created by providing credentials of a registered user [...] This API could exist as part of an online learning environment system where it is responsible for offering discussion forum features that can be included in other components of the learning environment. For example, a programming task (managed by a different component) can include its own discussion board managed by the discussion forum API[...]“</em>
 
@@ -60,12 +62,30 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *Write your description here*
+<!--
+made with mermaidjs, see
+https://mermaid.js.org/syntax/flowchart.html
+-->
+
+```mermaid
+---
+title: Architecture
+---
+flowchart LR
+    db[(Database)] <--internal--> api[API]
+    api <--human to computer--> Mobile
+    api <--human to computer--> Website
+    api <--computer to computer--> Bot
+```
+
+The API provides a method for groups to vote on a variety of topics. Humans can interact with the poll indirectly through a website or a mobile application, while discord/telegram bots can convert human messages and communicate them to the API directly.
+
+Polls can be voted on by anyone, however only registered users can create, update and delete them. Polls are accessible via a public link, and registered users can view the polls they have voted on. Voters can view the current results after voting. Polls expire on their own, or are closed by the author.
 
 ---
 
-
 ## Main concepts and relations
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
@@ -74,14 +94,13 @@ A really short version of an overview for the RESTful Web API could be:
 <bloquote>
 <strong>Define</strong> the <strong>main concepts</strong> and describe the <strong>relations</strong> among them textually. Roughly, a concept is a real-world entity that is expected to be of interest to users or other services. This section will be a guideline for choosing your resources to implement in Deadline 3. Students should remember that some of the concepts might not be a resource by themselves, but just a part of it (resource property). In this section, students should not describe the RESTful resources, but identify which are the main ideas of the API. Do not forget to include the relations among the concepts.
 
-A description of the main concepts for the Forum API could be: 
+A description of the main concepts for the Forum API could be:
 
 <em>"The API permits users send messages. The forum contains a list of categories and a list of users. Each category specifies a name, a description and a thread. A thread is [...]The forum may contain 0 or more categories… Each category may have 0 or more threads… Users can write and read messages to a forum thread. A user has a profile, basic information, activity information (stores, for instance, all the messages sent by a user, the messages marked as favorites). [...]The user history contains information of the last 30 messages sent by the user.[…]"</em>
 
 Include a diagram which shows the relations among concepts.
 
-This section is important because it outlines the concepts that you will later implement. In particular, the diagram defined here will follow you throughout the project report and you will be adding more details to it. 
-
+This section is important because it outlines the concepts that you will later implement. In particular, the diagram defined here will follow you throughout the project report and you will be adding more details to it.
 
 </bloquote>
 
@@ -89,11 +108,51 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+```mermaid
+---
+title: Database Components
+---
+erDiagram
+    Poll ||--|{ PollItem : contains
+    User ||--o{ Poll: manages
+
+    Poll{
+        string id
+        bool private
+        enum PollType
+        string title
+        string description
+        date created
+        date deadline
+        PollItem[] items
+
+    }
+
+    PollItem{
+        enum PollItemType
+        string description
+        int votes
+    }
+
+    User{
+        string id
+        string username
+        string hash
+        string email
+        string firstName
+        String lastName
+        enum UserType
+        Poll[] active
+        Poll[] archived
+        Poll[] participated
+    }
+
+```
 
 ---
 
 ## API uses
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
@@ -107,11 +166,10 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
-
-
+A mobile application, which allows users to create and manage polls. Users can vote on and find polls made by others, or share theirs via a private link.
 
 ## Related work
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
@@ -127,18 +185,16 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ---
 
-
-
-:pencil2: *Write your text here*
+:pencil2: _Write your text here_
 
 ---
 
-
 ## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+
+|     **Task**      | **Student**  | **Estimated time** |
+| :---------------: | :----------: | :----------------: |
+| creating diagrams | Janne Kerola |         1h         |
+|                   |              |                    |
+|                   |              |                    |
+|                   |              |                    |
+|                   |              |                    |
