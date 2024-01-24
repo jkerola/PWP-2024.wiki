@@ -148,6 +148,7 @@ erDiagram
     }
 
 ```
+The database contains information about registered users, such as their id and username. It also contains information about polls the user has interacted with, such as active polls created by the user, expired and archived polls created by the user and polls the user has participated in. Only registered users are able to create and manage polls. To create a poll, a registered user must define an id, poll type, title, description and deadline for the poll, and wether the poll is private or not (Private in what sense? Only accessible to the creator of the poll or can the poll creator select users who the poll is visible for?). The poll will contain PollItems with descriptions defined by the creator of the poll. Each PollItem will store information regarding the amount of votes it has received. Polls can be deleted or edited by the creator of the poll. 
 
 ---
 
