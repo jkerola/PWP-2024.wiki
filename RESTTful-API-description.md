@@ -203,7 +203,7 @@ Based on the existing documentation, it is a simple REST API, with CRUD elements
 |            **Task**             | **Student**  | **Estimated time** |
 | :-----------------------------: | :----------: | :----------------: |
 | creating diagrams, writing text | Janne Kerola |         2h         |
-|                                 |              |                    |
+| writing text, project planning  | Emilia Pyyny |       2h           |
 |                                 |              |                    |
 |                                 |              |                    |
 |                                 |              |                    |
