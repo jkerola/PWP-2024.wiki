@@ -3,7 +3,9 @@
 This is not part of the report. However, project management and exercises are part of the course evaluation.
 
 # Project management
+
 ---
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Project management</strong>
@@ -17,7 +19,6 @@ This section should not contain anything. Just be sure that meeting notes and re
 
 ---
 
-
 <details>
 <summary>
 :heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Evaluation criteria(max 4.0 points)</strong>
@@ -27,9 +28,10 @@ This section should not contain anything. Just be sure that meeting notes and re
 
 ---
 
-
 # Exercises
+
 ---
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Exercises</strong>
@@ -50,4 +52,3 @@ This section should not contain anything. Just be sure that you have completed t
 </details>
 
 ---
-

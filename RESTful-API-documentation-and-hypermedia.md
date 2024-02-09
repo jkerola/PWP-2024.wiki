@@ -1,9 +1,9 @@
 # Important information for Deadline 4
 
-
-:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 4** *(see course information at [Lovelace](http://lovelace.oulu.fi))*
+:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 4** _(see course information at [Lovelace](http://lovelace.oulu.fi))_
 
 ---
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
@@ -30,6 +30,7 @@ In this chapter, the students&nbsp;<strong>must document their RESTful API. The 
 </details>
 
 ---
+
 <details>
 <summary>
 :heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 15 points)</strong>
@@ -46,6 +47,7 @@ You can get a maximum of 15 points after completing this section. More detailed 
 # RESTful API documentation
 
 ## Resource relations
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
@@ -62,7 +64,7 @@ Include a state diagram of your application, with all the application states. Ea
 
 ---
 
-:pencil2: *Draw here your state machine diagram*
+:pencil2: _Draw here your state machine diagram_
 
 ---
 
@@ -74,9 +76,10 @@ Include a state diagram of your application, with all the application states. Ea
 </summary>
 
 <bloquote>
-<p>Use any of the tools presented in Exercise 3 to document the API. 
+<p>Use any of the tools presented in Exercise 3 to document the API.
 
 For all resources you must cover:
+
 <ul>
 <li>The possible HTTP methods exposed by this resource</li>
 <li>The headers in the request and responses</li>
@@ -97,9 +100,7 @@ For all resources you must cover:
 
 ---
 
-
 :pencil2: <em>Put the link to your API documentation here</em>
-
 
 ---
 
@@ -119,13 +120,13 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 :pencil2: <em>Write your text here </em>
 
-
 ---
 
 ## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+
+| **Task** | **Student** | **Estimated time** |
+| :------: | :---------: | :----------------: |
+|          |             |                    |
+|          |             |                    |
+|          |             |                    |
+|          |             |                    |
