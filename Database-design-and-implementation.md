@@ -238,6 +238,6 @@ erDiagram
 | :------------------------------: | :----------: | :----------------: |
 | Database implementation, writing | Janne Kerola |       1 hour       |
 | Writing, reviewing               | Emilia Pyyny |       1 hour       |
-| writing, testing, reviewing        Errafay Amine        1 hour          |              |                    |
+| writing, testing                 | Errafay Amine |      1 hour       |
 |                                  |              |                    |
 |                                  |              |                    |
