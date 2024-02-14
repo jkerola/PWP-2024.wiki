@@ -62,23 +62,7 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-<!--
-made with mermaidjs, see
-https://mermaid.js.org/syntax/flowchart.html
--->
-
-```mermaid
----
-title: Architecture
----
-flowchart LR
-    db[(Database)] <--internal--> api[API]
-    api <--human to computer--> Mobile
-    api <--human to computer--> Website
-    api <--computer to computer--> Bot
-```
-
-The plan is to implement an API for a polling application. The main goal of the API is to provide a method for users to create polls, place votes, and inspect the results of polls. It will also allow users to create a personal account. Polls can be voted on by anyone. However, only authenticated users can create, update and delete them. Polls are accessible via a public link, and authenticated users can view the polls they have voted on. Voters can view the current results only after voting. Polls expire on their own, or are closed by the author.
+The plan is to implement an API for a polling application. The main goal of the API is to provide a method for users to create polls, place votes, and inspect the results of polls. It will also allow users to create a personal account. Polls can be voted on by anyone. However, only authenticated users can create, update and delete them. Authenticated users can also control the accessibility of the polls they have created, and are able to view the history of polls they have voted on. Voters can view the current results only after voting. Polls expire on their own, or are closed by the author.
 
 The polling app API could be useful in a variety of different services to gather opinions from groups of people. For example, some services that could use it are messaging and social media platforms.
 
