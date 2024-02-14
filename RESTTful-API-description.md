@@ -78,9 +78,9 @@ flowchart LR
     api <--computer to computer--> Bot
 ```
 
-The API provides a method for groups to vote on a variety of topics. Humans can interact with the poll indirectly through a website or a mobile application, while discord/telegram bots can convert human messages and communicate them to the API directly.
+The plan is to implement an API for a polling application. The main goal of the API is to provide a method for users to create polls, place votes, and inspect the results of polls. It will also allow users to create a personal account. Polls can be voted on by anyone. However, only authenticated users can create, update and delete them. Polls are accessible via a public link, and authenticated users can view the polls they have voted on. Voters can view the current results only after voting. Polls expire on their own, or are closed by the author.
 
-Polls can be voted on by anyone, however only registered users can create, update and delete them. Polls are accessible via a public link, and registered users can view the polls they have voted on. Voters can view the current results after voting. Polls expire on their own, or are closed by the author.
+The polling app API could be useful in a variety of different services to gather opinions from groups of people. For example, some services that could use it are messaging and social media platforms.
 
 ---
 
