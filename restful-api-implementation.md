@@ -57,6 +57,12 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name  | Resource url | Resource description | Supported Methods | Implemented |
 | :-------------: | :----------: | :------------------: | :---------------: | :---------: |
+| PollCreate      | /poll/create | Creates a new Poll | POST | YES |
+| PollItems       | /poll/<poll_id:poll_id>/pollitems | Gets all PollItems from a Poll | GET | YES |
+| PollItemCreate  | /pollitem/create | Creates a new PollItem | POST | YES |
+| PollItemDetails | /pollitem/<poll_item_id:poll_item_id> | Returns a poll item with specified PollItem ID | GET | YES |
+| PollItemDelete  | /pollitem//<poll_item_id:poll_item_id>/delete | Deletes a poll item with specified Pollitem ID | DELETE | YES |
+| PollItemUpdate  | /pollitem/<poll_item_id:poll_item_id>/update | Updates a poll item with specified PollItem ID | PATCH | YES |
 | Resource Name 1 |              |                      |                   |             |
 | Resource Name 2 |              |                      |                   |             |
 
