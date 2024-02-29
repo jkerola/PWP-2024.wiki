@@ -61,7 +61,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 | PollItems       | /poll/<poll_id:poll_id>/pollitems | Gets all PollItems from a Poll | GET | YES |
 | PollItemCreate  | /pollitem/create | Creates a new PollItem | POST | YES |
 | PollItemDetails | /pollitem/<poll_item_id:poll_item_id> | Returns a poll item with specified PollItem ID | GET | YES |
-| PollItemDelete  | /pollitem//<poll_item_id:poll_item_id>/delete | Deletes a poll item with specified Pollitem ID | DELETE | YES |
+| PollItemDelete  | /pollitem/<poll_item_id:poll_item_id>/delete | Deletes a poll item with specified Pollitem ID | DELETE | YES |
 | PollItemUpdate  | /pollitem/<poll_item_id:poll_item_id>/update | Updates a poll item with specified PollItem ID | PATCH | YES |
 | Resource Name 1 |              |                      |                   |             |
 | Resource Name 2 |              |                      |                   |             |
@@ -193,6 +193,8 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 :pencil2: _Write your text here_
 
+`poll_item_id` and `poll_id` converters are used to identify PollItems and Polls. Property used is the ID of each resource. The choice of using converters this way was motivated by ease of use and tidiness. This format allows us to easily understand API's structure, existing routes and enable us to send requests to them. 
+
 ---
 
 ### Schema Validation
@@ -250,7 +252,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 | **Task** | **Student** | **Estimated time** |
 | :------: | :---------: | :----------------: |
-|          |             |                    |
+| add routes, writing, documenting |  Emilia Pyyny | 15 |
 |          |             |                    |
 |          |             |                    |
 |          |             |                    |
