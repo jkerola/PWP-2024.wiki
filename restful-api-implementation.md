@@ -68,7 +68,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 
 
-## API Description:
+## API Design:
 The API is built using Flask and provides functionality for managing polls and poll items. It includes routes for creating, retrieving, updating, and deleting polls and poll items. Additionally, authentication routes are available for user registration, ensuring secure access to the API.
 
 ## Routes:
