@@ -73,10 +73,6 @@ The API is built using Flask and provides functionality for managing polls and p
 
 ## Routes:
 
-### Authentication:
-- **POST /auth/register:** Allows users to register by providing necessary credentials.
-- **POST /auth/login:** Enables users to log in by providing valid credentials, resulting in the issuance of an access token for subsequent requests.
-
 ### Polls:
 - **POST /poll/create:** Creates a new poll with details such as title, description, expiration date, and privacy settings.
 - **GET /poll/<poll_id>/pollitems:** Retrieves all poll items associated with a specific poll identified by its unique ID.
