@@ -256,3 +256,38 @@ Explain your authentication scheme here. Describe the authentication requirement
 |          |             |                    |
 |          |             |                    |
 |          |             |                    |
+
+
+
+
+## API Description:
+The API is built using Flask and provides functionality for managing polls and poll items. It includes routes for creating, retrieving, updating, and deleting polls and poll items. Additionally, authentication routes are available for user registration and login, ensuring secure access to the API.
+
+## Routes:
+
+### Authentication:
+- **POST /auth/register:** Allows users to register by providing necessary credentials.
+- **POST /auth/login:** Enables users to log in by providing valid credentials, resulting in the issuance of an access token for subsequent requests.
+
+### Polls:
+- **POST /poll/create:** Creates a new poll with details such as title, description, expiration date, and privacy settings.
+- **GET /poll/<poll_id>/pollitems:** Retrieves all poll items associated with a specific poll identified by its unique ID.
+- **PATCH /poll/<poll_id>/update:** Updates the details of a specific poll, such as its title, description, or expiration date.
+- **DELETE /poll/<poll_id>/delete:** Deletes a specific poll identified by its unique ID.
+
+### Poll Items:
+- **POST /pollitem/create:** Creates a new poll item and associates it with a specific poll.
+- **GET /pollitem/<poll_item_id>:** Retrieves details of a specific poll item identified by its unique ID.
+- **PATCH /pollitem/<poll_item_id>/update:** Updates the details of a specific poll item, such as its description.
+- **DELETE /pollitem/<poll_item_id>/delete:** Deletes a specific poll item identified by its unique ID.
+
+## Explanation:
+
+- **Authentication:** The API provides endpoints for user registration to authenticate users. Users receive an access token for accessing protected routes.
+
+- **Polls:** Users can create polls with custom titles, descriptions, expiration dates, and privacy settings. They can also retrieve, update, and delete polls as needed. Additionally, users can fetch all poll items associated with a specific poll.
+
+- **Poll Items:** Poll items represent individual options within a poll. Users can create, retrieve, update, and delete poll items. Each poll item is linked to a specific poll and can be accessed using its unique identifier.
+
+Overall, the API offers comprehensive functionality for managing polls and poll items, with authentication mechanisms in place to ensure security and user access control.
+
