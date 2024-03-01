@@ -55,31 +55,48 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 :pencil2: _List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning_
 
-|  Resource name  | Resource url | Resource description | Supported Methods | Implemented |
-| :-------------: | :----------: | :------------------: | :---------------: | :---------: |
-| PollCreate      | /poll/create | Creates a new Poll | POST | YES |
-| PollItems       | /poll/<poll_id:poll_id>/pollitems | Gets all PollItems from a Poll | GET | YES |
-| PollItemCreate  | /pollitem/create | Creates a new PollItem | POST | YES |
-| PollItemDetails | /pollitem/<poll_item_id:poll_item_id> | Returns a poll item with specified PollItem ID | GET | YES |
-| PollItemDelete  | /pollitem/<poll_item_id:poll_item_id>/delete | Deletes a poll item with specified Pollitem ID | DELETE | YES |
-| PollItemUpdate  | /pollitem/<poll_item_id:poll_item_id>/update | Updates a poll item with specified PollItem ID | PATCH | YES |
-| Resource Name 1 |              |                      |                   |             |
-| Resource Name 2 |              |                      |                   |             |
+# Poll Routes
 
+|  Resource name  |                 Resource url                 |              Resource description              | Supported Methods | Implemented |
+| :-------------: | :------------------------------------------: | :--------------------------------------------: | :---------------: | :---------: |
+|   PollCreate    |                 /poll/create                 |               Creates a new Poll               |       POST        |     YES     |
+|    PollItems    |      /poll/<poll_id:poll_id>/pollitems       |         Gets all PollItems from a Poll         |        GET        |     YES     |
+| PollItemCreate  |               /pollitem/create               |             Creates a new PollItem             |       POST        |     YES     |
+| PollItemDetails |    /pollitem/<poll_item_id:poll_item_id>     | Returns a poll item with specified PollItem ID |        GET        |     YES     |
+| PollItemDelete  | /pollitem/<poll_item_id:poll_item_id>/delete | Deletes a poll item with specified Pollitem ID |      DELETE       |     YES     |
+| PollItemUpdate  | /pollitem/<poll_item_id:poll_item_id>/update | Updates a poll item with specified PollItem ID |       PATCH       |     YES     |
+| Resource Name 1 |                                              |                                                |                   |             |
+| Resource Name 2 |                                              |                                                |                   |             |
 
+# Auth routes
+
+| Resource name |  Resource url  |               Resource description                | Supported Methods | Implemented |
+| :-----------: | :------------: | :-----------------------------------------------: | :---------------: | :---------: |
+|   register    | /auth/register |                Creates a new User                 |       POST        |     YES     |
+|     login     |  /auth/login   | Authenticates user credentials, returns JWT token |       POST        |     YES     |
+|    profile    | /auth/profile  |  Returns authenticated User details from the JWT  |        GET        |     YES     |
 
 ## API Design:
-The API is built using Flask and provides functionality for managing polls and poll items. It includes routes for creating, retrieving, updating, and deleting polls and poll items. Additionally, authentication routes are available for user registration, ensuring secure access to the API.
+
+The API is built using Flask and provides functionality for managing polls and poll items. It includes routes for creating, retrieving, updating, and deleting polls and poll items. Additionally, authentication routes are available for user registration and login, ensuring secure access to the API.
 
 ## Routes:
 
+### Authentication:
+
+- **POST /auth/register:** Creates a new User
+- **POST /auth/login:** Authenticates user credentials, returns a JWT access token on success
+- **GET /auth/profile:** Validates JWT token, returns associated user details on success
+
 ### Polls:
+
 - **POST /poll/create:** Creates a new poll with details such as title, description, expiration date, and privacy settings.
 - **GET /poll/<poll_id>/pollitems:** Retrieves all poll items associated with a specific poll identified by its unique ID.
 - **PATCH /poll/<poll_id>/update:** Updates the details of a specific poll, such as its title, description, or expiration date.
 - **DELETE /poll/<poll_id>/delete:** Deletes a specific poll identified by its unique ID.
 
 ### Poll Items:
+
 - **POST /pollitem/create:** Creates a new poll item and associates it with a specific poll.
 - **GET /pollitem/<poll_item_id>:** Retrieves details of a specific poll item identified by its unique ID.
 - **PATCH /pollitem/<poll_item_id>/update:** Updates the details of a specific poll item, such as its description.
@@ -87,14 +104,13 @@ The API is built using Flask and provides functionality for managing polls and p
 
 ## Explanation:
 
-
+- **Auth**: Authentication routes offer basic user management functionality, as well as the starting point for authenticated actions.
 
 - **Polls:** Users can create polls with custom titles, descriptions, expiration dates, and privacy settings. They can also retrieve, update, and delete polls as needed. Additionally, users can fetch all poll items associated with a specific poll.
 
 - **Poll Items:** Poll items represent individual options within a poll. Users can create, retrieve, update, and delete poll items. Each poll item is linked to a specific poll and can be accessed using its unique identifier.
 
-Overall, the API offers comprehensive functionality for managing polls and poll items, with authentication mechanisms in place to ensure security and user access control.
----
+## Overall, the API offers comprehensive functionality for managing polls and poll items, with authentication mechanisms in place to ensure security and user access control.
 
 ## Basic implementation
 
@@ -191,28 +207,30 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 ---
 
 1. **Client-Server Separation:**
-   - The API serves as the server, handling requests from clients. For example, when a client sends a `POST` request to create a new poll (`/poll/create`), the API receives and processes this request, managing the creation of the poll resource.
+
+   - The API serves as the server, handling requests from clients. For example, when a client sends a `POST` request to create a new poll (`/polls`), the API receives and processes this request, managing the creation of the poll resource.
 
 2. **Statelessness:**
-   - Each request to the API contains all the necessary information for the server to understand and process the request. For instance, when creating a new poll (`POST /poll/create`), the client includes all the required data (such as title, description, expiration date) in the request body. The server processes this information without relying on any client-specific state stored on the server.
+
+   - Each request to the API contains all the necessary information for the server to understand and process the request. For instance, when creating a new poll (`POST /polls`), the client includes all the required data (such as title, description, expiration date) in the request body. The server processes this information without relying on any client-specific state stored on the server.
+
+   Authenticated actions (`POST /auth/profile`) obey the same convention, checking for the presence of a Bearer access token in Authorization headers. If the token is present for the request, the token is validated and the resource is returned in the response.
 
 3. **Uniform Interface:**
+
    - The API provides a uniform interface for interacting with resources, following standard HTTP methods:
-     - `POST /poll/create`: Creates a new poll resource.
-     - `GET /poll/<poll_id>/pollitems`: Retrieves all poll items associated with a specific poll.
-     - `PATCH /poll/<poll_id>/update`: Updates the details of a specific poll.
-     - `DELETE /poll/<poll_id>/delete`: Deletes a specific poll.
-     - `POST /pollitem/create`: Creates a new poll item.
-     - `GET /pollitem/<poll_item_id>`: Retrieves details of a specific poll item.
-     - `PATCH /pollitem/<poll_item_id>/update`: Updates the details of a specific poll item.
-     - `DELETE /pollitem/<poll_item_id>/delete`: Deletes a specific poll item.
-
-
+     - `POST /polls`: Creates a new poll resource.
+     - `GET /polls/<poll_id>/pollitems`: Retrieves all poll items associated with a specific poll.
+     - `PATCH /polls/<poll_id>`: Updates the details of a specific poll.
+     - `DELETE /polls/<poll_id>`: Deletes a specific poll.
+     - `POST /pollitems`: Creates a new poll item.
+     - `GET /pollitems/<poll_item_id>`: Retrieves details of a specific poll item.
+     - `PATCH /pollitems/<poll_item_id>`: Updates the details of a specific poll item.
+     - `DELETE /pollitems/<poll_item_id>`: Deletes a specific poll item.
 
 4. **Layered System: **
    - We built a layered system architecture. It includes separate layers for controllers (handling request routing and processing), models (representing data structures and interactions with the database), and middleware (such as error handling). Each layer has a specific responsibility.
-We employ a layered system architecture comprising controllers, models, and middleware. Controllers, facilitated by Flask blueprints and Flask-RESTful resources, handle request routing and processing, acting as the interface between clients and servers. Models, implemented with Prisma models and DTOs, manage data structures and interactions with the database, encapsulating data access logic. Middleware, consisting of error handlers and custom functions, intercepts and processes requests and responses, enhancing functionality with tasks like authentication and logging.
-
+     We employ a layered system architecture comprising controllers, models, and middleware. Controllers, facilitated by Flask blueprints and Flask-RESTful resources, handle request routing and processing, acting as the interface between clients and servers. Models, implemented with Prisma models and DTOs, manage data structures and interactions with the database, encapsulating data access logic. Middleware, consisting of error handlers and custom functions, intercepts and processes requests and responses, enhancing functionality with tasks like authentication and logging.
 
 ---
 
@@ -243,7 +261,7 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 :pencil2: _Write your text here_
 
-`poll_item_id` and `poll_id` converters are used to identify PollItems and Polls. Property used is the ID of each resource. The choice of using converters this way was motivated by ease of use and tidiness. This format allows us to easily understand API's structure, existing routes and enable us to send requests to them. 
+`poll_item_id` and `poll_id` converters are used to identify PollItems and Polls. Property used is the ID of each resource. The choice of using converters this way was motivated by ease of use and tidiness. This format allows us to easily understand API's structure, existing routes and enable us to send requests to them.
 
 ---
 
@@ -260,7 +278,7 @@ Write a short description of your JSON schemas, including key decision making fo
 
 ---
 
-:pencil2: _Write your text here_
+Data Transfer Objects (DTO) are used for validating request JSON fields and value types; this system can be further extended for more detailed checks.
 
 ---
 
@@ -277,7 +295,7 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: _Write your text here_
+For the moment, no caching is implemented.
 
 ---
 
@@ -296,21 +314,15 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil2: _Write your text here_
+The API implements a basic JWT-based authentication system. Protected routes check for a Bearer token in the `Authorization` header and validate it if present. On success the resource is returned, while failure results in a bad request response.
 
 ---
 
 ## Resources allocation
 
-| **Task** | **Student** | **Estimated time** |
-| :------: | :---------: | :----------------: |
-| add routes, writing, documenting |  Emilia Pyyny | 15 |
-|          |             |                    |
-|          |             |                    |
-|          |             |                    |
-
-
-
-
-
-
+|                   **Task**                    | **Student**  | **Estimated time** |
+| :-------------------------------------------: | :----------: | :----------------: |
+|       add routes, writing, documenting        | Emilia Pyyny |         15         |
+| writing documentation, minor programming work | Janne Kerola |         2          |
+|                                               |              |                    |
+|                                               |              |                    |
