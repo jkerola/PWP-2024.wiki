@@ -190,7 +190,29 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 ---
 
-:pencil2: _Write your text here_
+1. **Client-Server Separation:**
+   - The API serves as the server, handling requests from clients. For example, when a client sends a `POST` request to create a new poll (`/poll/create`), the API receives and processes this request, managing the creation of the poll resource.
+
+2. **Statelessness:**
+   - Each request to the API contains all the necessary information for the server to understand and process the request. For instance, when creating a new poll (`POST /poll/create`), the client includes all the required data (such as title, description, expiration date) in the request body. The server processes this information without relying on any client-specific state stored on the server.
+
+3. **Uniform Interface:**
+   - The API provides a uniform interface for interacting with resources, following standard HTTP methods:
+     - `POST /poll/create`: Creates a new poll resource.
+     - `GET /poll/<poll_id>/pollitems`: Retrieves all poll items associated with a specific poll.
+     - `PATCH /poll/<poll_id>/update`: Updates the details of a specific poll.
+     - `DELETE /poll/<poll_id>/delete`: Deletes a specific poll.
+     - `POST /pollitem/create`: Creates a new poll item.
+     - `GET /pollitem/<poll_item_id>`: Retrieves details of a specific poll item.
+     - `PATCH /pollitem/<poll_item_id>/update`: Updates the details of a specific poll item.
+     - `DELETE /pollitem/<poll_item_id>/delete`: Deletes a specific poll item.
+
+
+
+4. **Layered System: **
+   - We built a layered system architecture. It includes separate layers for controllers (handling request routing and processing), models (representing data structures and interactions with the database), and middleware (such as error handling). Each layer has a specific responsibility.
+We employ a layered system architecture comprising controllers, models, and middleware. Controllers, facilitated by Flask blueprints and Flask-RESTful resources, handle request routing and processing, acting as the interface between clients and servers. Models, implemented with Prisma models and DTOs, manage data structures and interactions with the database, encapsulating data access logic. Middleware, consisting of error handlers and custom functions, intercepts and processes requests and responses, enhancing functionality with tasks like authentication and logging.
+
 
 ---
 
