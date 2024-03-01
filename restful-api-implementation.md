@@ -87,7 +87,7 @@ The API is built using Flask and provides functionality for managing polls and p
 
 ## Explanation:
 
-- **Authentication:** The API provides endpoints for user registration to authenticate users. Users receive an access token for accessing protected routes.
+
 
 - **Polls:** Users can create polls with custom titles, descriptions, expiration dates, and privacy settings. They can also retrieve, update, and delete polls as needed. Additionally, users can fetch all poll items associated with a specific poll.
 
@@ -260,6 +260,8 @@ Explain your caching decisions here. Include an explanation for every GET method
 ---
 
 ### Authentication
+
+- **Authentication: ** The API provides endpoints for user registration to authenticate users. Users receive an access token for accessing protected routes.
 
 <details>
 <summary>
