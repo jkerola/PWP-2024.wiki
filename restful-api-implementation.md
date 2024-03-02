@@ -57,24 +57,24 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 # Poll Routes
 
-|  Resource name  |                 Resource url                 |              Resource description              | Supported Methods | Implemented |
-| :-------------: | :------------------------------------------: | :--------------------------------------------: | :---------------: | :---------: |
-|   PollCreate    |                 /poll/create                 |               Creates a new Poll               |       POST        |     YES     |
-|    PollItems    |      /poll/<poll_id:poll_id>/pollitems       |         Gets all PollItems from a Poll         |        GET        |     YES     |
-| PollItemCreate  |               /pollitem/create               |             Creates a new PollItem             |       POST        |     YES     |
-| PollItemDetails |    /pollitem/<poll_item_id:poll_item_id>     | Returns a poll item with specified PollItem ID |        GET        |     YES     |
-| PollItemDelete  | /pollitem/<poll_item_id:poll_item_id>/delete | Deletes a poll item with specified Pollitem ID |      DELETE       |     YES     |
-| PollItemUpdate  | /pollitem/<poll_item_id:poll_item_id>/update | Updates a poll item with specified PollItem ID |       PATCH       |     YES     |
-| Resource Name 1 |                                              |                                                |                   |             |
-| Resource Name 2 |                                              |                                                |                   |             |
+|  Resource name  |              Resource url              |              Resource description              | Supported Methods | Implemented | Protected |
+| :-------------: | :------------------------------------: | :--------------------------------------------: | :---------------: | :---------: | :-------: |
+|   PollCreate    |                 /polls                 |               Creates a new Poll               |     POST, GET     |   PARTIAL   |    YES    |
+|    PollItems    |   /polls/<poll_id:poll_id>/pollitems   |         Gets all PollItems from a Poll         |        GET        |     YES     |    YES    |
+| PollItemCreate  |               /pollitems               |             Creates a new PollItem             |       POST        |     YES     |    YES    |
+| PollItemDetails | /pollitems/<poll_item_id:poll_item_id> | Returns a poll item with specified PollItem ID |        GET        |     YES     |    NO     |
+| PollItemDelete  | /pollitems/<poll_item_id:poll_item_id> | Deletes a poll item with specified Pollitem ID |      DELETE       |     YES     |    YES    |
+| PollItemUpdate  | /pollitems/<poll_item_id:poll_item_id> | Updates a poll item with specified PollItem ID |       PATCH       |     YES     |    YES    |
+| Resource Name 1 |                                        |                                                |                   |             |
+| Resource Name 2 |                                        |                                                |                   |             |
 
 # Auth routes
 
-| Resource name |  Resource url  |               Resource description                | Supported Methods | Implemented |
-| :-----------: | :------------: | :-----------------------------------------------: | :---------------: | :---------: |
-|   register    | /auth/register |                Creates a new User                 |       POST        |     YES     |
-|     login     |  /auth/login   | Authenticates user credentials, returns JWT token |       POST        |     YES     |
-|    profile    | /auth/profile  |  Returns authenticated User details from the JWT  |        GET        |     YES     |
+| Resource name |  Resource url  |               Resource description                | Supported Methods | Implemented | Protected |
+| :-----------: | :------------: | :-----------------------------------------------: | :---------------: | :---------: | :-------: |
+|   register    | /auth/register |                Creates a new User                 |       POST        |     YES     |    NO     |
+|     login     |  /auth/login   | Authenticates user credentials, returns JWT token |       POST        |     YES     |    NO     |
+|    profile    | /auth/profile  |  Returns authenticated User details from the JWT  |        GET        |     YES     |    YES    |
 
 ## API Design:
 
@@ -316,13 +316,15 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 The API implements a basic JWT-based authentication system. Protected routes check for a Bearer token in the `Authorization` header and validate it if present. On success the resource is returned, while failure results in a bad request response.
 
+See [Poll routes](#poll-routes) for which routes are protected.
+
 ---
 
 ## Resources allocation
 
-|                   **Task**                    | **Student**  | **Estimated time** |
-| :-------------------------------------------: | :----------: | :----------------: |
-|       add routes, writing, documenting        | Emilia Pyyny |         15         |
-| writing documentation, minor programming work | Janne Kerola |         2          |
-|                                               |              |                    |
-|                                               |              |                    |
+|                           **Task**                           | **Student**  | **Estimated time** |
+| :----------------------------------------------------------: | :----------: | :----------------: |
+|               add routes, writing, documenting               | Emilia Pyyny |         15         |
+| writing documentation, writing tests, fixing linter warnings | Janne Kerola |         7          |
+|                                                              |              |                    |
+|                                                              |              |                    |
