@@ -57,16 +57,18 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 # Poll Routes
 
-|  Resource name  |              Resource url              |              Resource description              | Supported Methods | Implemented | Protected |
-| :-------------: | :------------------------------------: | :--------------------------------------------: | :---------------: | :---------: | :-------: |
-|   PollCreate    |                 /polls                 |               Creates a new Poll               |     POST, GET     |   PARTIAL   |    YES    |
-|    PollItems    |   /polls/<poll_id:poll_id>/pollitems   |         Gets all PollItems from a Poll         |        GET        |     YES     |    YES    |
-| PollItemCreate  |               /pollitems               |             Creates a new PollItem             |       POST        |     YES     |    YES    |
-| PollItemDetails | /pollitems/<poll_item_id:poll_item_id> | Returns a poll item with specified PollItem ID |        GET        |     YES     |    NO     |
-| PollItemDelete  | /pollitems/<poll_item_id:poll_item_id> | Deletes a poll item with specified Pollitem ID |      DELETE       |     YES     |    YES    |
-| PollItemUpdate  | /pollitems/<poll_item_id:poll_item_id> | Updates a poll item with specified PollItem ID |       PATCH       |     YES     |    YES    |
-| Resource Name 1 |                                        |                                                |                   |             |
-| Resource Name 2 |                                        |                                                |                   |             |
+|  Resource name  |            Resource url            |    Resource description    | Supported Methods  | Implemented | Protected |
+| :-------------: | :--------------------------------: | :------------------------: | :----------------: | :---------: | :-------: |
+| PollCollection  |               /polls               |     Creates a new Poll     |     GET, POST      |     YES     |  PARTIAL  |
+|  PollResource   |         /polls/<poll:poll>         |    Singular Poll object    | GET, PATCH, DELETE |     YES     |  PARTIAL  |
+| UniquePollItems | /polls/<poll_id:poll_id>/pollitems | PollItems unique to a Poll |        GET         |     YES     |    NO     |
+
+# PollItem Routes
+
+|   Resource name    |           Resource url           |          Resource description          |    Supported Methods     | Implemented | Protected |
+| :----------------: | :------------------------------: | :------------------------------------: | :----------------------: | :---------: | :-------: |
+| PollItemCollection |            /pollitems            | Collection of user-specific poll-items |        GET, POST         |     YES     |    YES    |
+|  PollItemResource  | /pollitems/<poll_item:poll_item> |        Singular PollItem object        | GET, POST, PATCH, DELETE |     YES     |  PARTIAL  |
 
 # Auth routes
 
@@ -91,16 +93,17 @@ The API is built using Flask and provides functionality for managing polls and p
 ### Polls:
 
 - **POST /poll/create:** Creates a new poll with details such as title, description, expiration date, and privacy settings.
+- **GET /poll/<poll_id>:** Get a singular Poll by id.
 - **GET /poll/<poll_id>/pollitems:** Retrieves all poll items associated with a specific poll identified by its unique ID.
-- **PATCH /poll/<poll_id>/update:** Updates the details of a specific poll, such as its title, description, or expiration date.
-- **DELETE /poll/<poll_id>/delete:** Deletes a specific poll identified by its unique ID.
+- **PATCH /poll/<poll_id>:** Updates the details of a specific poll, such as its title, description, or expiration date.
+- **DELETE /poll/<poll_id>:** Deletes a specific poll identified by its unique ID.
 
 ### Poll Items:
 
-- **POST /pollitem/create:** Creates a new poll item and associates it with a specific poll.
+- **POST /pollitems:** Creates a new poll item and associates it with a specific poll.
 - **GET /pollitem/<poll_item_id>:** Retrieves details of a specific poll item identified by its unique ID.
-- **PATCH /pollitem/<poll_item_id>/update:** Updates the details of a specific poll item, such as its description.
-- **DELETE /pollitem/<poll_item_id>/delete:** Deletes a specific poll item identified by its unique ID.
+- **PATCH /pollitem/<poll_item_id>:** Updates the details of a specific poll item, such as its description.
+- **DELETE /pollitem/<poll_item_id>:** Deletes a specific poll item identified by its unique ID.
 
 ## Explanation:
 
@@ -322,9 +325,9 @@ See [Poll routes](#poll-routes) for which routes are protected.
 
 ## Resources allocation
 
-|                           **Task**                           | **Student**  | **Estimated time** |
-| :----------------------------------------------------------: | :----------: | :----------------: |
-|               add routes, writing, documenting               | Emilia Pyyny |         15         |
-| writing documentation, writing tests, fixing linter warnings | Janne Kerola |         7          |
-|                                                              |              |                    |
-|                                                              |              |                    |
+|                                 **Task**                                  | **Student**  | **Estimated time** |
+| :-----------------------------------------------------------------------: | :----------: | :----------------: |
+|                     add routes, writing, documenting                      | Emilia Pyyny |         15         |
+| writing documentation, writing tests, fixing linter warnings, development | Janne Kerola |         14         |
+|                                                                           |              |                    |
+|                                                                           |              |                    |
