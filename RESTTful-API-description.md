@@ -187,6 +187,6 @@ Based on the existing documentation, it is a simple REST API, with CRUD elements
 | :-----------------------------: | :----------: | :----------------: |
 | creating diagrams, writing text | Janne Kerola |         2h         |
 | writing text, project planning  | Emilia Pyyny |         2h         |
-|                                 |              |                    |
+| Project Planning, writing       |Errafay Amine |         2h         |
 |                                 |              |                    |
 |                                 |              |                    |
