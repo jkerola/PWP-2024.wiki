@@ -231,7 +231,7 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
      - `PATCH /pollitems/<poll_item_id>`: Updates the details of a specific poll item.
      - `DELETE /pollitems/<poll_item_id>`: Deletes a specific poll item.
 
-4. **Layered System: **
+4. **Layered System:**
    - We built a layered system architecture. It includes separate layers for controllers (handling request routing and processing), models (representing data structures and interactions with the database), and middleware (such as error handling). Each layer has a specific responsibility.
      We employ a layered system architecture comprising controllers, models, and middleware. Controllers, facilitated by Flask blueprints and Flask-RESTful resources, handle request routing and processing, acting as the interface between clients and servers. Models, implemented with Prisma models and DTOs, manage data structures and interactions with the database, encapsulating data access logic. Middleware, consisting of error handlers and custom functions, intercepts and processes requests and responses, enhancing functionality with tasks like authentication and logging.
 
