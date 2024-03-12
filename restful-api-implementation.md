@@ -330,4 +330,4 @@ See [Poll routes](#poll-routes) for which routes are protected.
 |                     add routes, writing, documenting                      | Emilia Pyyny |         15         |
 | writing documentation, writing tests, fixing linter warnings, development | Janne Kerola |         14         |
 |                                                                           |              |                    |
-|                                                                           |              |                    |
+|          Add routes, writing and documenting                              |Errafay Amine |         14         |
