@@ -102,13 +102,13 @@ For all resources you must cover:
 
 :pencil2: <em>Put the link to your API documentation here</em>
 
-Follow the steps below to bring the database up 
+Follow the steps below to bring the database up  
 https://github.com/jkerola/PWP-2024?tab=readme-ov-file#usage
 
-and bring the API up 
+and bring the API up  
 https://github.com/jkerola/PWP-2024/tree/main/api#setup
 
-then check swagger by browsing to 
+then check swagger by browsing to  
 http://127.0.0.1:5000/apidocs/
 
 ---
@@ -135,7 +135,7 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 | **Task** | **Student** | **Estimated time** |
 | :------: | :---------: | :----------------: |
-|          |             |                    |
+| API documentation & development, wiki |   Emilia Pyyny          |        20h            |
 |          |             |                    |
 |          |             |                    |
 |          |             |                    |
