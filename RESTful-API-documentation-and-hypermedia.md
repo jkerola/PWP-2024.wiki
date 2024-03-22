@@ -64,7 +64,7 @@ Include a state diagram of your application, with all the application states. Ea
 
 ---
 
-:pencil2: _Draw here your state machine diagram_
+![image](https://github.com/jkerola/PWP-2024/assets/71127359/cf72cb5d-07be-49df-bb87-c9c09bfcd3d0)
 
 ---
 
@@ -127,7 +127,7 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 ---
 
-:pencil2: <em>Write your text here </em>
+No hypermedia implemented at the moment. 
 
 ---
 
