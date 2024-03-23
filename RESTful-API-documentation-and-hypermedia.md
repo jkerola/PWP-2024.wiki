@@ -48,7 +48,7 @@ You can get a maximum of 15 points after completing this section. More detailed 
 
 # Polling API Architecture
 
-This document outlines the architectural framework of the Polling API, focusing on the interaction between users, polls (both public and private), authentication, and voting mechanisms.
+This diagram above outlines the architectural framework of the Polling API, focusing on the interaction between users, polls (both public and private), authentication, and voting mechanisms.
 
 ## Components
 
