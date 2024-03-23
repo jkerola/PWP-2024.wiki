@@ -42,6 +42,11 @@ You can get a maximum of 15 points after completing this section. More detailed 
 
 </details>
 
+
+
+![image](https://github.com/jkerola/PWP-2024/assets/71127359/cf72cb5d-07be-49df-bb87-c9c09bfcd3d0)
+
+
 ---
 
 # RESTful API documentation
@@ -113,9 +118,6 @@ Responsible for managing user authentication, including:
 This architectural diagram serves to clarify the key interactions and components within the Polling API, focusing on user authentication, public and private poll management, and the voting process.
 
 ---
-
-![image](https://github.com/jkerola/PWP-2024/assets/71127359/cf72cb5d-07be-49df-bb87-c9c09bfcd3d0)
-
 ---
 
 ## API Documentation
