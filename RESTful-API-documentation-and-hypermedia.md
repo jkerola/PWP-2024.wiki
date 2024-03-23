@@ -61,6 +61,56 @@ Include a state diagram of your application, with all the application states. Ea
 </bloquote>
 
 </details>
+# Polling API Architecture
+
+This document outlines the architectural framework of the Polling API, focusing on the interaction between users, polls (both public and private), authentication, and voting mechanisms.
+
+## Components
+
+### API Entry Point
+
+- The initial layer for user or system interactions with the API.
+- Handles requests and routes them to appropriate services.
+
+### Auth
+
+Responsible for managing user authentication, including:
+
+- **Register**: Allows new users to create accounts.
+- **Login**: Enables users to log in and access secured features.
+- **Profile**: Provides authenticated users with the ability to view and edit their profile information.
+
+### User
+
+- Represents an entity interacting with the API.
+- Capable of creating, updating, or deleting polls. There are two types of polls:
+  - **Public Poll**: Accessible by any user. Authentication is required for creating, updating, or deleting.
+  - **Private Poll**: Restricted to authenticated users for all interactions.
+
+### PollItem
+
+- Represents a choice or question within a poll.
+- Users can manage (create, update, delete) poll items in their polls and vote on them.
+
+## Relationships
+
+### Includes
+
+- Both **Public** and **Private Polls** include **PollItems**, indicating a composition of multiple choices or questions.
+
+### Votes
+
+- Indicates the action taken by users to participate in polls.
+- Both authenticated and unauthenticated users can vote on **PollItems** in public polls. Voting on private poll items typically requires authentication.
+
+## Interactions
+
+- Arrows between blocks represent the direction of actions. For example:
+  - A user creating a public poll is represented by an arrow from the **User** block to the **Public Poll** block, labeled "Creates".
+
+## Summary
+
+This architectural diagram serves to clarify the key interactions and components within the Polling API, focusing on user authentication, public and private poll management, and the voting process.
 
 ---
 
