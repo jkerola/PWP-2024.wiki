@@ -186,6 +186,20 @@ def register():
     # Returns HTTP status 201 to indicate successful creation with no body
     return Response(status=201)
 ```
+**Response Body Format:** HTTP 201 (Created), no body for successful registration.
+
+**Error Conditions:**
+
+- `BadRequest("username not unique")`: Returned if the username already exists, along with HTTP status 400.
+
+**User Login (/auth.py)**
+
+- **Endpoint:** `/auth/login`
+- **HTTP Methods:** POST
+- **Request Headers:** Content-Type: application/json
+- **Response Headers:** Content-Type: application/json
+- **Media Type:** application/json
+- **Request Body Format:**
 
 
 :pencil2: <em></em>
