@@ -147,7 +147,6 @@ For all resources you must cover:
 </bloquote>
 
 </details>
-
 # Polling API Detailed Documentation
 
 ## Authentication Endpoints
