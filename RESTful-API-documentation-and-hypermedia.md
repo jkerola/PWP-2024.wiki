@@ -93,14 +93,8 @@ Responsible for managing user authentication, including:
 - Arrows between blocks represent the direction of actions. For example:
   - A user creating a public poll is represented by an arrow from the **User** block to the **Public Poll** block, labeled "Creates".
 
-## Summary
 
-This architectural diagram serves to clarify the key interactions and components within the Polling API, focusing on user authentication, public and private poll management, and the voting process.
 
----
----
-
----
 
 # RESTful API documentation
 
@@ -153,6 +147,27 @@ For all resources you must cover:
 </bloquote>
 
 </details>
+
+# Polling API Detailed Documentation
+
+## Authentication Endpoints
+
+### Register User (`/auth.py`)
+
+- **Endpoint:** `/auth/register`
+- **Method:** POST
+- **Purpose:** Registers a new user.
+- **Request Body Example:**
+
+```json
+{
+  "username": "newUser",
+  "password": "password123",
+  "email": "user@example.com",
+  "firstName": "First",
+  "lastName": "Last"
+}
+
 
 ---
 
