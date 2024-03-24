@@ -312,6 +312,21 @@ def post():
     poll = Poll.prisma().create(data=poll_dto.to_insertable())
     return make_response(poll.model_dump(exclude=["user", "items"]), 201)
 ```
+Creates a new poll with the specified attributes and returns its details.
+
+**Response Body Format:**
+```json
+{
+  "poll_id": "poll789",
+  "title": "Best Coffee Brand"
+}
+```
+Acknowledges the creation of the poll with its ID and title.
+
+**Error Conditions:**
+
+- `BadRequest`: If required fields are missing in the request body, along with HTTP status 400.
+- `Unauthorized`: If the user is not authenticated or lacks permission to create a poll, along with HTTP status 401.
 
 ---
 
