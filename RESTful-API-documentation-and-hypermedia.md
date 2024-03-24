@@ -295,7 +295,15 @@ Confirms the creation of the poll item.
   - **Media Type:** application/json
   - **Hypermedia Implementation:** Not specified.
   - **Request Body Format:**
-
+```json
+{
+  "title": "Finnish Election",
+  "description": "A poll to determine the best candidate according to voters",
+  "expires": "2024-12-31T23:59:59Z",
+  "multipleAnswers": true,
+  "private": false
+}
+```
 
 ---
 
