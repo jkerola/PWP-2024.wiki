@@ -173,10 +173,7 @@ For all resources you must cover:
 }
 
 ```
-### Registers a new user with provided details.
-
-**Endpoint**: `/auth/register`  
-**Method**: `POST`  
+### Registers a new user with provided details. 
 **Code Snippet** (`/auth.py`):
 
 ```python
