@@ -281,20 +281,21 @@ def post():
 ```
 Confirms the creation of the poll item.
 
-Error Conditions:
+**Error Conditions:**
 
-- NotFound("user has no polls matching given id"): If no matching poll is found, along with HTTP status 404.
-  
-Polls (`/polls.py`)
+- `NotFound("user has no polls matching given id")`: If no matching poll is found, along with HTTP status 404.
 
-- Creating a Poll (`/polls.py`)
-  - Endpoint: `/polls`
-  - HTTP Methods: POST
-  - Request Headers: Authorization: Bearer <token>
-  - Response Headers: Content-Type: application/json
-  - Media Type: application/json
-  - Hypermedia Implementation: Not specified.
-  - Request Body Format:
+**Polls (/polls.py)**
+
+- **Creating a Poll (/polls.py)**
+  - **Endpoint:** `/polls`
+  - **HTTP Methods:** POST
+  - **Request Headers:** Authorization: Bearer `<token>`
+  - **Response Headers:** Content-Type: application/json
+  - **Media Type:** application/json
+  - **Hypermedia Implementation:** Not specified.
+  - **Request Body Format:**
+
 
 ---
 
