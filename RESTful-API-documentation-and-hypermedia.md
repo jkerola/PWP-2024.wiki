@@ -168,7 +168,7 @@ For all resources you must cover:
   "firstName": "First",
   "lastName": "Last"
 }
-
+```
 
 
 :pencil2: <em></em>
