@@ -141,13 +141,6 @@ For all resources you must cover:
 <li>If you are extending other profiles, do not forget to link to the extended profile.</li></ul></li>
 </ul>
 
-
-
-
-</bloquote>
-
-</details>
-
 # Polling API Detailed Documentation
 
 ## Authentication (`/auth.py`)
@@ -242,6 +235,13 @@ Provides a JWT token for authenticated sessions.
   - **Media Type:** application/json
   - **Hypermedia Implementation:** Not specified.
   - **Request Body Format:**
+
+
+
+</bloquote>
+
+</details>
+
 
 :pencil2: <em></em>
 
