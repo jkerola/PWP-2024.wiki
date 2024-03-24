@@ -200,7 +200,25 @@ def register():
 - **Response Headers:** Content-Type: application/json
 - **Media Type:** application/json
 - **Request Body Format:**
+```json
+{
+  "username": "newUser",
+  "password": "password123"
+}
+```
+Attempts to log in with the specified username and password.
 
+**Code** (`/auth.py`):
+```python
+@auth_bp.route("/auth/login", methods=["POST"])
+def login():
+    login_dto = LoginDto.from_json(request.json)
+    user = User.prisma().find_first(where={"username": login_dto.username})
+    if user and login_dto.verify(user.hash):
+        token = JWTService.create_token({"sub": user.id, "username": user.username})
+        return make_response({"access_token": token})
+    raise Unauthorized("unauthorized request")
+```
 
 :pencil2: <em></em>
 
