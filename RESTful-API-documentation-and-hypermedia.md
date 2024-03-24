@@ -141,6 +141,41 @@ For all resources you must cover:
 <li>If you are extending other profiles, do not forget to link to the extended profile.</li></ul></li>
 </ul>
 
+
+
+
+</bloquote>
+
+</details>
+
+
+:pencil2: <em></em>
+
+Follow the steps below to bring the database up  
+https://github.com/jkerola/PWP-2024?tab=readme-ov-file#usage
+
+and bring the API up  
+https://github.com/jkerola/PWP-2024/tree/main/api#setup
+
+then check swagger by browsing to  
+http://127.0.0.1:5000/apidocs/
+
+
+
+
+---
+
+## Justification on Hypermedia Implementation
+
+<details>
+<summary>
+:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in this section. Fill this section if your API uses hypermedia</strong>
+</summary>
+
+<bloquote>
+Declare your chosen mediatype, and provide your reasoning for choosing that mediatype. For each custom link relation defined in your API's namespace, explain why it was needed (i.e. why there wasn't a suitable relation in the IANA standard). Explain how Connectedness is achieved in your API.
+</bloquote>
+</details>
 # Polling API Detailed Documentation
 
 ## Authentication (`/auth.py`)
@@ -235,41 +270,6 @@ Provides a JWT token for authenticated sessions.
   - **Media Type:** application/json
   - **Hypermedia Implementation:** Not specified.
   - **Request Body Format:**
-
-
-
-</bloquote>
-
-</details>
-
-
-:pencil2: <em></em>
-
-Follow the steps below to bring the database up  
-https://github.com/jkerola/PWP-2024?tab=readme-ov-file#usage
-
-and bring the API up  
-https://github.com/jkerola/PWP-2024/tree/main/api#setup
-
-then check swagger by browsing to  
-http://127.0.0.1:5000/apidocs/
-
-
-
-
----
-
-## Justification on Hypermedia Implementation
-
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in this section. Fill this section if your API uses hypermedia</strong>
-</summary>
-
-<bloquote>
-Declare your chosen mediatype, and provide your reasoning for choosing that mediatype. For each custom link relation defined in your API's namespace, explain why it was needed (i.e. why there wasn't a suitable relation in the IANA standard). Explain how Connectedness is achieved in your API.
-</bloquote>
-</details>
 
 ---
 
