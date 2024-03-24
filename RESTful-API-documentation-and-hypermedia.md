@@ -169,6 +169,22 @@ For all resources you must cover:
   "lastName": "Last"
 }
 ```
+### Registers a new user with provided details.
+
+**Endpoint**: `/auth/register`  
+**Method**: `POST`  
+**Code Snippet** (`/auth.py`):
+
+```python
+@auth_bp.route("/auth/register", methods=["POST"])
+def register():
+    # Parses registration details from incoming json request
+    register_dto = RegisterDto.from_json(request.json)
+    # Creates a new user in the database
+    User.prisma().create(data=register_dto.to_insertable())
+    # Returns HTTP status 201 to indicate successful creation with no body
+    return Response(status=201)
+```
 
 
 :pencil2: <em></em>
