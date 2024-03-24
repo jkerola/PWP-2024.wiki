@@ -174,7 +174,7 @@ For all resources you must cover:
 
 ```
 ### Registers a new user with provided details. 
-**Code Snippet** (`/auth.py`):
+**Code ** (`/auth.py`):
 
 ```python
 @auth_bp.route("/auth/register", methods=["POST"])
@@ -219,6 +219,29 @@ def login():
         return make_response({"access_token": token})
     raise Unauthorized("unauthorized request")
 ```
+**Response Body Format:**
+
+```json
+{
+  "access_token": "eyJhbG..."
+}
+
+Provides a JWT token for authenticated sessions.
+
+**Error Conditions:**
+
+- `Unauthorized("unauthorized request")`: If the username or password is incorrect, along with HTTP status 401.
+
+**Poll Items (/poll_items.py)**
+
+- **Creating a Poll Item (/poll_items.py)**
+  - **Endpoint:** `/pollitems`
+  - **HTTP Methods:** POST
+  - **Request Headers:** Authorization: Bearer `<token>`
+  - **Response Headers:** Content-Type: application/json
+  - **Media Type:** application/json
+  - **Hypermedia Implementation:** Not specified.
+  - **Request Body Format:**
 
 :pencil2: <em></em>
 
