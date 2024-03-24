@@ -159,6 +159,15 @@ For all resources you must cover:
 - **Purpose**: Registers a new user.
 
 
+**Request Body Example**:
+```json
+{
+  "username": "newUser",
+  "password": "password123",
+  "email": "user@example.com",
+  "firstName": "First",
+  "lastName": "Last"
+}
 
 
 
