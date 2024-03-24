@@ -151,6 +151,25 @@ For all resources you must cover:
 
 </details>
 
+# Polling API Detailed Documentation
+
+## Authentication Endpoints
+
+### Register User (`/auth.py`)
+
+- **Endpoint:** `/auth/register`
+- **Method:** POST
+- **Purpose:** Registers a new user.
+- **Request Body Example:**
+
+```json
+{
+  "username": "newUser",
+  "password": "password123",
+  "email": "user@example.com",
+  "firstName": "First",
+  "lastName": "Last"
+}
 
 
 ---
