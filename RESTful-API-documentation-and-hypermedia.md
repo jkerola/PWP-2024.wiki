@@ -143,6 +143,23 @@ For all resources you must cover:
 
 
 </bloquote>
+
+
+
+</details>
+
+
+:pencil2: <em></em>
+
+Follow the steps below to bring the database up  
+https://github.com/jkerola/PWP-2024?tab=readme-ov-file#usage
+
+and bring the API up  
+https://github.com/jkerola/PWP-2024/tree/main/api#setup
+
+then check swagger by browsing to  
+http://127.0.0.1:5000/apidocs/
+
 # Polling API Detailed Documentation
 
 ## Authentication (`/auth.py`)
@@ -237,23 +254,6 @@ Provides a JWT token for authenticated sessions.
   - **Media Type:** application/json
   - **Hypermedia Implementation:** Not specified.
   - **Request Body Format:**
-
-
-
-</details>
-
-
-:pencil2: <em></em>
-
-Follow the steps below to bring the database up  
-https://github.com/jkerola/PWP-2024?tab=readme-ov-file#usage
-
-and bring the API up  
-https://github.com/jkerola/PWP-2024/tree/main/api#setup
-
-then check swagger by browsing to  
-http://127.0.0.1:5000/apidocs/
-
 
 
 ---
