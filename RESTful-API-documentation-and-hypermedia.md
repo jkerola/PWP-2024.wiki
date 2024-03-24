@@ -278,6 +278,7 @@ def post():
   "description": "Favorite programming language?",
   "votes": 0
 }
+```
 Confirms the creation of the poll item.
 
 Error Conditions:
