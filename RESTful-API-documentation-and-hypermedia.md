@@ -162,25 +162,7 @@ https://github.com/jkerola/PWP-2024/tree/main/api#setup
 then check swagger by browsing to  
 http://127.0.0.1:5000/apidocs/
 
-# Polling API Documentation
 
-## Authentication Endpoints
-
-### Register User (`/auth.py`)
-
-- **Endpoint**: `/auth/register`
-- **Method**: POST
-- **Purpose**: Registers a new user.
-
-**Request Body Example**:
-```json
-{
-  "username": "newUser",
-  "password": "password123",
-  "email": "user@example.com",
-  "firstName": "First",
-  "lastName": "Last"
-}
 
 
 ---
