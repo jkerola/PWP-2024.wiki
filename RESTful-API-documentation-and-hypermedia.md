@@ -225,7 +225,7 @@ def login():
 {
   "access_token": "eyJhbG..."
 }
-
+```
 Provides a JWT token for authenticated sessions.
 
 **Error Conditions:**
