@@ -271,6 +271,29 @@ def post():
     poll_item = PollItem.prisma().create(data=pollitem_dto.to_insertable())
     return make_response(poll_item.model_dump(exclude=["poll"]), 201)
 ```
+**Response Body Format:**
+```json
+{
+  "id": "item456",
+  "description": "Favorite programming language?",
+  "votes": 0
+}
+Confirms the creation of the poll item.
+
+Error Conditions:
+
+- NotFound("user has no polls matching given id"): If no matching poll is found, along with HTTP status 404.
+  
+Polls (`/polls.py`)
+
+- Creating a Poll (`/polls.py`)
+  - Endpoint: `/polls`
+  - HTTP Methods: POST
+  - Request Headers: Authorization: Bearer <token>
+  - Response Headers: Content-Type: application/json
+  - Media Type: application/json
+  - Hypermedia Implementation: Not specified.
+  - Request Body Format:
 
 ---
 
