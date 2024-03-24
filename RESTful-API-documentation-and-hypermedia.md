@@ -148,18 +148,21 @@ For all resources you must cover:
 
 </details>
 
-# Polling API Documentation
+# Polling API Detailed Documentation
 
-## Authentication Endpoints
+## Authentication (`/auth.py`)
 
 ### Register User (`/auth.py`)
 
-- **Endpoint**: `/auth/register`
-- **Method**: POST
-- **Purpose**: Registers a new user.
+- **Endpoint:** `/auth/register`
+- **HTTP Method:** POST
+- **Request Headers:**
+  - `Content-Type: application/json`
+- **Response Headers:**
+  - `Content-Type: application/json`
+- **Media Type:** application/json
+- **Request Body Format:** 
 
-
-**Request Body Example**:
 ```json
 {
   "username": "newUser",
@@ -168,6 +171,7 @@ For all resources you must cover:
   "firstName": "First",
   "lastName": "Last"
 }
+
 ```
 ### Registers a new user with provided details.
 
