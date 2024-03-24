@@ -304,6 +304,14 @@ Confirms the creation of the poll item.
   "private": false
 }
 ```
+**Code ** (/polls.py):
+```python
+@polls_bp.route("", methods=["POST"])
+def post():
+    poll_dto = PollDto.from_json(request.json)
+    poll = Poll.prisma().create(data=poll_dto.to_insertable())
+    return make_response(poll.model_dump(exclude=["user", "items"]), 201)
+```
 
 ---
 
