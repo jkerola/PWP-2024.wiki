@@ -318,7 +318,7 @@ Creates a new poll with the specified attributes and returns its details.
 ```json
 {
   "poll_id": "poll789",
-  "title": "Best Coffee Brand"
+  "title": "Best Condidate"
 }
 ```
 Acknowledges the creation of the poll with its ID and title.
