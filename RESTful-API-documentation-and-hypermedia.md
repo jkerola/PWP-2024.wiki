@@ -148,6 +148,17 @@ For all resources you must cover:
 
 </details>
 
+# Polling API Documentation
+
+## Authentication Endpoints
+
+### Register User (`/auth.py`)
+
+- **Endpoint**: `/auth/register`
+- **Method**: POST
+- **Purpose**: Registers a new user.
+
+
 
 
 
