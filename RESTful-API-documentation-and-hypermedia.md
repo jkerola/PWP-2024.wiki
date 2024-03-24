@@ -255,6 +255,22 @@ Provides a JWT token for authenticated sessions.
   - **Hypermedia Implementation:** Not specified.
   - **Request Body Format:**
 
+```json
+{
+  "pollId": "poll123",
+  "description": "Favorite programming language?"
+}
+```
+Creates a poll item under the specified poll.
+
+Code (`/poll_items.py`):
+```python
+@poll_items_bp.route("", methods=["POST"])
+def post():
+    pollitem_dto = PollItemDto.from_json(request.json)
+    poll_item = PollItem.prisma().create(data=pollitem_dto.to_insertable())
+    return make_response(poll_item.model_dump(exclude=["poll"]), 201)
+```
 
 ---
 
