@@ -147,9 +147,7 @@ For all resources you must cover:
 <li>If you are extending other profiles, do not forget to link to the extended profile.</li></ul></li>
 </ul>
 
-</bloquote>
 
-</details>
 # Polling API Detailed Documentation
 
 ## Authentication Endpoints
@@ -170,6 +168,11 @@ For all resources you must cover:
   "lastName": "Last"
 }
 
+
+
+</bloquote>
+
+</details>
 
 ---
 
