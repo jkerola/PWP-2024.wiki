@@ -188,6 +188,6 @@ No hypermedia implemented at the moment.
 | **Task** | **Student** | **Estimated time** |
 | :------: | :---------: | :----------------: |
 | API documentation & development, wiki |   Emilia Pyyny          |        20h            |
-|          |             |                    |
+|Documentation,testing, &               |    Errafay Amine        |        18h
 |          |             |                    |
 |          |             |                    |
