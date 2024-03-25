@@ -161,7 +161,7 @@ then check swagger by browsing to
 http://127.0.0.1:5000/apidocs/
 
 # Polling API Detailed Documentation
-
+https://github.com/jkerola/PWP-2024/blob/new/Documentation.md
 ## Authentication (`/auth.py`)
 
 ### Register User (`/auth.py`)
