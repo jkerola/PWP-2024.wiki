@@ -160,10 +160,9 @@ https://github.com/jkerola/PWP-2024/tree/main/api#setup
 then check swagger by browsing to  
 http://127.0.0.1:5000/apidocs/
 
-Polling API Detailed Documentation
+Polling API Detailed Documentation              
 https://github.com/jkerola/PWP-2024/blob/new/Documentation.md
-# Polling API Detailed Documentation
-[https://github.com/jkerola/PWP-2024/blob/new/Documentation.md](https://github.com/jkerola/PWP-2024/blob/new/Documentation.md)
+
 ---
 
 ## Justification on Hypermedia Implementation
