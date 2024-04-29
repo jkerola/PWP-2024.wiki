@@ -230,6 +230,12 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
      - `GET /pollitems/<poll_item_id>`: Retrieves details of a specific poll item.
      - `PATCH /pollitems/<poll_item_id>`: Updates the details of a specific poll item.
      - `DELETE /pollitems/<poll_item_id>`: Deletes a specific poll item.
+Using `PATCH` instead of `PUT` for updating poll information in your API is a strategic choice aimed at enhancing efficiency and precision. `PATCH` proves advantageous for selectively updating specific attributes of a poll—such as the `expiration date`—without affecting other existing data, like the `title` or `options`. This method reduces data transmission and processing, streamlining interactions between the client and server. Conversely, `PUT` requires sending a complete representation of the poll, which increases the risk of unintended modifications if any attribute is accidentally omitted. Therefore, employing `PATCH` facilitates targeted updates, conserves bandwidth, reduces server load, and maintains data integrity by preventing unnecessary alterations to the resource.
+
+- **Target specific attributes** of a resource for updates without affecting the entire resource.
+- **Reduce bandwidth and processing** requirements by sending only the necessary data.
+- **Prevent unintended data loss or modification**, which can happen if a complete resource representation is required but not fully provided.
+
 
 4. **Layered System:**
    - We built a layered system architecture. It includes separate layers for controllers (handling request routing and processing), models (representing data structures and interactions with the database), and middleware (such as error handling). Each layer has a specific responsibility.
