@@ -274,6 +274,20 @@ Write a short rationale of how URL converters are used, including your thoughts 
 :pencil2: _Write your text here_
 
 `poll_item_id` and `poll_id` converters are used to identify PollItems and Polls. Property used is the ID of each resource. The choice of using converters this way was motivated by ease of use and tidiness. This format allows us to easily understand API's structure, existing routes and enable us to send requests to them.
+## API Converters: Enhancing Usability and Maintainability
+
+We utilize `PollItemConverter` and `PollConverter` to effectively handle `poll_item_id` and `poll_id` parameters, significantly enhancing the API's usability and maintainability. These converters abstract the complexity of data type mapping from URL parameters to Python objects, providing a centralized and error-free processing logic.
+
+### Key Features
+
+- **ID Property**: Utilizes the unique identifier (ID) of polls and poll items for database resource retrieval.
+- **Sending Requests**: Simplifies client-side requests by using resource IDs in URLs, which are accurately interpreted by the server.
+
+### Benefits
+
+- **Direct Interaction**: Enables interaction with Python objects over string IDs, avoiding repetitive code and reducing error potential.
+- **Clean API Structure**: Streamlines API routes, ensuring they are intuitive and easily maintainable.
+
 
 ---
 
