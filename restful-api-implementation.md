@@ -365,7 +365,7 @@ Content-Type: application/json
     "options": ["Python", "JavaScript", "C#", "Java"]
 }
 
-
+```
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Fill this section if you implemented authentication</strong>
