@@ -334,6 +334,7 @@ Authentication in the API polls system is implemented statelessly using JSON Web
 GET /api/polls HTTP/1.1
 Host: localhost:5000
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
 
 
 <details>
