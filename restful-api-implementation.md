@@ -314,6 +314,27 @@ For the moment, no caching is implemented.
 ### Authentication
 
 - **Authentication: ** The API provides endpoints for user registration to authenticate users. Users receive an access token for accessing protected routes.
+Authentication in the API polls system is implemented statelessly using JSON Web Tokens (JWTs). This method ensures that each client request includes a valid token, carrying all necessary session information.
+
+## How It Works
+
+### Obtaining the Token:
+- **User Logs In**: The client issues a `POST` request to the `/auth/login` endpoint with credentials.
+- **Server Verifies Credentials**: The server checks the provided credentials against its stored data.
+- **Token Generation**: A JWT is generated, embedding the user's ID (`sub`) and other claims, like expiration (`exp`).
+- **Token Sent to Client**: The server returns the JWT in the response.
+
+### Using the Token:
+- **Client Stores Token**: The token is stored locally by the client application.
+- **Client Includes Token in Requests**: The token is included in the `Authorization` header as a 'Bearer' token for subsequent requests.
+
+### Example of a Tokenized Request:
+
+```http
+GET /api/polls HTTP/1.1
+Host: localhost:5000
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
 
 <details>
 <summary>
