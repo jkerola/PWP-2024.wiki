@@ -335,6 +335,35 @@ GET /api/polls HTTP/1.1
 Host: localhost:5000
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 ```
+## PATCH Request
+Updating a specific poll's title:
+### Example of when the tokens can be used:
+They can be used for updating for example.
+```http
+PATCH /api/polls/123 HTTP/1.1
+Host: localhost:5000
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+    "title": "Updated Poll Title"
+}
+
+```
+Or Creating a new poll for instance:
+## POST Request
+Creating a new poll:
+
+```http
+POST /api/polls HTTP/1.1
+Host: localhost:5000
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+    "title": "Favorite Programming Language",
+    "options": ["Python", "JavaScript", "C#", "Java"]
+}
 
 
 <details>
