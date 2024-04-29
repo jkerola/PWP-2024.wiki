@@ -133,6 +133,10 @@ erDiagram
 
 ```
 
+![pwp_graph_wiki1](https://github.com/jkerola/PWP-2024/assets/71127359/e8195d3c-72c1-4176-be1b-82e9ad476ca7)
+
+
+
 The database contains information about registered users, such as their id and username. It also contains information about polls the user has interacted with, such as active polls created by the user, expired and archived polls created by the user and polls the user has participated in. Only registered users are able to create and manage polls. Creator of a poll is also able to edit or delete a poll they have created.
 
 To create a poll, a registered user must define an id, title, description and deadline for the poll, and wether the poll is private or not. Poll being private could be implemented in a way that the poll will only become accessible to the creator of the poll. Alternatively, it could be that the poll creator is given the ability to restrict poll access to selected users only. Poll will also have PollType, which will enable the poll creator to select a specific type for the poll, such as a “yes/no” or “multiple choice” poll.
