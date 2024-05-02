@@ -65,6 +65,12 @@ A really short version of an overview for the RESTful Web API could be:
 The plan is to implement an API for a polling application. The main goal of the API is to provide a method for users to create polls, place votes, and inspect the results of polls. It will also allow users to create a personal account. Polls can be voted on by anyone. However, only authenticated users can create, update and delete them. Authenticated users can also control the accessibility of the polls they have created, and are able to view the history of polls they have voted on. Voters can view the current results only after voting. Polls expire on their own, or are closed by the author.
 
 The polling app API could be useful in a variety of different services to gather opinions from groups of people. For example, some services that could use it are messaging and social media platforms.
+Our API allows users to create, update, delete, and vote on strawpolls. :To create a strawpoll, users send a POST request to an endpoint, providing details like the poll title, options, and whether the poll allows multiple answers.The server then creates the poll and returns a unique poll ID. This operation requires authentication to ensure that only registered users can create polls.Voting is handled through a PATCH request to a specific poll's endpoint. Users can choose from the options provided when the poll was created.Users can retrieve the results of a strawpoll via a GET request, which does not require authentication if the poll is not marked as private.To delete a strawpoll, users send a DELETE request. This action typically requires administrative privileges or ownership of the poll.
+Security: Authentication and authorization mechanisms ensure that interactions with the poll are secure.
+Flexibility: The API supports a variety of actions, including creating, voting, viewing results, and deleting polls.
+Scalability: The stateless nature of the API, facilitated by token-based authentication, allows the system to scale effectively without session management overhead.
+This structured approach enables the API to handle strawpolls efficiently, providing users with a robust tool for gathering and managing public opinion quickly and informally.
+
 
 ---
 
