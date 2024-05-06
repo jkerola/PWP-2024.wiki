@@ -230,19 +230,20 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
      - `GET /pollitems/<poll_item_id>`: Retrieves details of a specific poll item.
      - `PATCH /pollitems/<poll_item_id>`: Updates the details of a specific poll item.
      - `DELETE /pollitems/<poll_item_id>`: Deletes a specific poll item.
+
 ##### Using PATCH instead of PUT
+
 Using `PATCH` instead of `PUT` for updating poll information in your API is a strategic choice aimed at enhancing efficiency and precision. `PATCH` proves advantageous for selectively updating specific attributes of a poll—such as the `expiration date`—without affecting other existing data, like the `title` or `Description`. This method reduces data transmission and processing, streamlining interactions between the client and server. Conversely, `PUT` requires sending a complete representation of the poll, which increases the risk of unintended modifications if any attribute is accidentally omitted. Therefore, employing `PATCH` facilitates targeted updates, conserves bandwidth, reduces server load, and maintains data integrity by preventing unnecessary alterations to the resource.
 
 - **Target specific attributes** of a resource for updates without affecting the entire resource.
 - **Reduce bandwidth and processing** requirements by sending only the necessary data.
 - **Prevent unintended data loss or modification**, which can happen if a complete resource representation is required but not fully provided.
 
-
 4. **Layered System:**
    - We built a layered system architecture. It includes separate layers for controllers (handling request routing and processing), models (representing data structures and interactions with the database), and middleware (such as error handling). Each layer has a specific responsibility.
      We employ a layered system architecture comprising controllers, models, and middleware. Controllers, facilitated by Flask blueprints and Flask-RESTful resources, handle request routing and processing, acting as the interface between clients and servers. Models, implemented with Prisma models and DTOs, manage data structures and interactions with the database, encapsulating data access logic. Middleware, consisting of error handlers and custom functions, intercepts and processes requests and responses, enhancing functionality with tasks like authentication and logging.
 5. **Addressability:**
-We made this API as addressable as possible, featuring clearly defined endpoints for specific functionalities. For instance, user registration and login are managed through distinct endpoints `/auth/register` and `/auth/login`, both using `POST` methods to handle sensitive user information securely. The profile information can be retrieved via `/auth/profile` with a `GET` request, accessible only to authenticated users, demonstrating secure addressability. Additionally, the API offers structured endpoints for poll management, such as `/polls` for accessing and creating poll collections and `/polls/<poll:poll>` for specific operations on individual polls, supporting various HTTP methods like `GET`, `POST`, `PATCH`, and `DELETE`. Each endpoint is uniquely mapped to specific functions, making the system intuitive and efficient for users.
+   We made this API as addressable as possible, featuring clearly defined endpoints for specific functionalities. For instance, user registration and login are managed through distinct endpoints `/auth/register` and `/auth/login`, both using `POST` methods to handle sensitive user information securely. The profile information can be retrieved via `/auth/profile` with a `GET` request, accessible only to authenticated users, demonstrating secure addressability. Additionally, the API offers structured endpoints for poll management, such as `/polls` for accessing and creating poll collections and `/polls/<poll:poll>` for specific operations on individual polls, supporting various HTTP methods like `GET`, `POST`, `PATCH`, and `DELETE`. Each endpoint is uniquely mapped to specific functions, making the system intuitive and efficient for users.
 
 ---
 
@@ -272,10 +273,10 @@ Write a short rationale of how URL converters are used, including your thoughts 
 ---
 
 :pencil2: _Write your text here_
+
 ## API Converters:
 
 `poll_item_id` and `poll_id` converters are used to identify PollItems and Polls. Property used is the ID of each resource. The choice of using converters this way was motivated by ease of use and tidiness. This format allows us to easily understand API's structure, existing routes and enable us to send requests to them.
-
 
 We utilize `PollItemConverter` and `PollConverter` to effectively handle `poll_item_id` and `poll_id` parameters, significantly enhancing the API's usability and maintainability. These converters abstract the complexity of data type mapping from URL parameters to Python objects, providing a centralized and error-free processing logic.
 
@@ -288,7 +289,6 @@ We utilize `PollItemConverter` and `PollConverter` to effectively handle `poll_i
 
 - **Direct Interaction**: Enables interaction with Python objects over string IDs, avoiding repetitive code and reducing error potential.
 - **Clean API Structure**: Streamlines API routes, ensuring they are intuitive and easily maintainable.
-
 
 ---
 
@@ -329,17 +329,19 @@ For the moment, no caching is implemented.
 ### Authentication
 
 - **Authentication: ** The API provides endpoints for user registration to authenticate users. Users receive an access token for accessing protected routes.
-Authentication in the API polls system is implemented statelessly using JSON Web Tokens (JWTs). This method ensures that each client request includes a valid token, carrying all necessary session information.
+  Authentication in the API polls system is implemented statelessly using JSON Web Tokens (JWTs). This method ensures that each client request includes a valid token, carrying all necessary session information.
 
 ## How It Works
 
 ### Obtaining the Token:
+
 - **User Logs In**: The client issues a `POST` request to the `/auth/login` endpoint with credentials.
 - **Server Verifies Credentials**: The server checks the provided credentials against its stored data.
 - **Token Generation**: A JWT is generated, embedding the user's ID (`sub`) and other claims, like expiration (`exp`).
 - **Token Sent to Client**: The server returns the JWT in the response.
 
 ### Using the Token:
+
 - **Client Stores Token**: The token is stored locally by the client application.
 - **Client Includes Token in Requests**: The token is included in the `Authorization` header as a 'Bearer' token for subsequent requests.
 
@@ -350,10 +352,15 @@ GET /api/polls HTTP/1.1
 Host: localhost:5000
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 ```
+
 ## PATCH Request
+
 Updating a specific poll's title:
+
 ### Example of when the tokens can be used:
+
 They can be used for updating for example.
+
 ```http
 PATCH /api/polls/123 HTTP/1.1
 Host: localhost:5000
@@ -365,8 +372,11 @@ Content-Type: application/json
 }
 
 ```
+
 Or Creating a new poll for instance:
+
 ## POST Request
+
 Creating a new poll:
 
 ```http
@@ -381,6 +391,7 @@ Content-Type: application/json
 }
 
 ```
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Fill this section if you implemented authentication</strong>
@@ -400,9 +411,9 @@ See [Poll routes](#poll-routes) for which routes are protected.
 
 ## Resources allocation
 
-|                                 **Task**                                  | **Student**  | **Estimated time** |
-| :-----------------------------------------------------------------------: | :----------: | :----------------: |
-|                     add routes, writing, documenting                      | Emilia Pyyny |         15         |
-| writing documentation, writing tests, fixing linter warnings, development | Janne Kerola |         14         |
-|                                                                           |              |                    |
-|          Add routes, writing and documenting                              |Errafay Amine |         14         |
+|                                 **Task**                                  |  **Student**  | **Estimated time** |
+| :-----------------------------------------------------------------------: | :-----------: | :----------------: |
+|                     add routes, writing, documenting                      | Emilia Pyyny  |         15         |
+| writing documentation, writing tests, fixing linter warnings, development | Janne Kerola  |         14         |
+|                                                                           |               |                    |
+|                    Add routes, writing and documenting                    | Errafay Amine |         14         |

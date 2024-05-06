@@ -234,10 +234,10 @@ erDiagram
 
 ## Resources allocation
 
-|             **Task**             | **Student**  | **Estimated time** |
-| :------------------------------: | :----------: | :----------------: |
-| Database implementation, writing | Janne Kerola |       1 hour       |
-| Writing, reviewing               | Emilia Pyyny |       1 hour       |
-| Writing, testing                 | Errafay Amine|       1 hour       |
-|                                  |              |                    |
-|                                  |              |                    |
+|             **Task**             |  **Student**  | **Estimated time** |
+| :------------------------------: | :-----------: | :----------------: |
+| Database implementation, writing | Janne Kerola  |       1 hour       |
+|        Writing, reviewing        | Emilia Pyyny  |       1 hour       |
+|         Writing, testing         | Errafay Amine |       1 hour       |
+|                                  |               |                    |
+|                                  |               |                    |

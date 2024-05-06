@@ -42,8 +42,6 @@ You can get a maximum of 15 points after completing this section. More detailed 
 
 </details>
 
-
-
 ![image](https://github.com/jkerola/PWP-2024/assets/71127359/cf72cb5d-07be-49df-bb87-c9c09bfcd3d0)
 
 # Polling API Architecture
@@ -93,9 +91,6 @@ Responsible for managing user authentication, including:
 - Arrows between blocks represent the direction of actions. For example:
   - A user creating a public poll is represented by an arrow from the **User** block to the **Public Poll** block, labeled "Creates".
 
-
-
-
 # RESTful API documentation
 
 ## Resource relations
@@ -113,7 +108,6 @@ Include a state diagram of your application, with all the application states. Ea
 </bloquote>
 
 </details>
-
 
 ## API Documentation
 
@@ -141,13 +135,9 @@ For all resources you must cover:
 <li>If you are extending other profiles, do not forget to link to the extended profile.</li></ul></li>
 </ul>
 
-
 </bloquote>
 
-
-
 </details>
-
 
 :pencil2: <em></em>
 
@@ -160,7 +150,7 @@ https://github.com/jkerola/PWP-2024/tree/main/api#setup
 then check swagger by browsing to  
 http://127.0.0.1:5000/apidocs/
 
-Polling API Detailed Documentation              
+Polling API Detailed Documentation  
 https://github.com/jkerola/PWP-2024/blob/new/Documentation.md
 
 ---
@@ -179,15 +169,15 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 ---
 
-No hypermedia implemented at the moment. 
+No hypermedia implemented at the moment.
 
 ---
 
 ## Resources allocation
 
-| **Task** | **Student** | **Estimated time** |
-| :------: | :---------: | :----------------: |
-| API documentation & development, wiki |   Emilia Pyyny          |        20h            |
-|Documentation,testing, & wiki          |    Errafay Amine        |        18h
-|          |             |                    |
-|          |             |                    |
+|               **Task**                |  **Student**  | **Estimated time** |
+| :-----------------------------------: | :-----------: | :----------------: |
+| API documentation & development, wiki | Emilia Pyyny  |        20h         |
+|     Documentation,testing, & wiki     | Errafay Amine |        18h         |
+|                                       |               |                    |
+|                                       |               |                    |
