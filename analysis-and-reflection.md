@@ -77,6 +77,7 @@ Discuss in this section the things that you would have done differently if you s
 ---
 
 - **Janne:** Would organize task-distribution more systemically, as it was difficult to keep track of who, what, when. Maybe work with the final deadline format to make time management easier.
+- **Emilia**: Establish better communication by having regular meetings where project goals and personal goals are discussed and workload is divided. 
 
 ## Comments about the project
 
@@ -95,6 +96,7 @@ Comment where you encountered the main difficulties while doing your project wor
 ---
 
 - **Janne:** Hardest part of the project was time management along with work and other courses. Simply wasn't enough time to focus on the course fully near the end. Most fun part was working on the implementation, as it provided fun breaks to work :)
+- **Emilia**: Really hard to pick easiest/hardest parts as everything I did felt almost equally challenging, but not overly so.  Each topic was sort of new for me so getting started was always slow, but in the end I was able to implement things as needed and learned new skills.
 
 ---
 
@@ -116,12 +118,13 @@ Make sincere comments about the course. How this course could be improved? What 
 
 - **Janne**: Good course overall, however very time intensive. I personally dropped the homework tasks completely in order to focus on what was important.
 
+- **Emilia**: Course has good learning outcomes and I liked how the exercises taught useful topics to help with project implementation. However, in terms of workload and time spent this course definitely felt more like 8-10 credits worth of work instead of 5. Maybe the workload could be lessened somehow. 
 ## Resources allocation
 
 | **Task** | **Student**  | **Estimated time** |
 | :------: | :----------: | :----------------: |
 |   docs   | Janne Kerola |       1 hour       |
-|          |              |                    |
+|write wiki| Emilia Pyyny |       1 hour       |
 |          |              |                    |
 |          |              |                    |
 |          |              |                    |
