@@ -54,7 +54,9 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 ---
 
-:pencil2: _Write here your text_
+- **CRUD operations for user-management**: Currently only registering and deletion is possible. For a true service, this is a must.
+- **Filtering and browsing improvements**: It is near impossible to find what you are looking for when the polls number in the hundreds to thousands.
+- **Bulk Creation and deletion**: Single-target operations are not sufficient for a large-scale application. A thousand users, each creating a poll with hundreds of items -> chaos.
 
 ---
 
@@ -74,7 +76,7 @@ Discuss in this section the things that you would have done differently if you s
 
 ---
 
-## :pencil2: _Write here your text_
+- **Janne:** Would organize task-distribution more systemically, as it was difficult to keep track of who, what, when. Maybe work with the final deadline format to make time management easier.
 
 ## Comments about the project
 
@@ -92,7 +94,7 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: _Write here your text_
+- **Janne:** Hardest part of the project was time management along with work and other courses. Simply wasn't enough time to focus on the course fully near the end. Most fun part was working on the implementation, as it provided fun breaks to work :)
 
 ---
 
@@ -112,14 +114,14 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-## :pencil2: _Write here your text_
+- **Janne**: Good course overall, however very time intensive. I personally dropped the homework tasks completely in order to focus on what was important.
 
 ## Resources allocation
 
-| **Task** | **Student** | **Estimated time** |
-| :------: | :---------: | :----------------: |
-|          |             |                    |
-|          |             |                    |
-|          |             |                    |
-|          |             |                    |
-|          |             |                    |
+| **Task** | **Student**  | **Estimated time** |
+| :------: | :----------: | :----------------: |
+|   docs   | Janne Kerola |       1 hour       |
+|          |              |                    |
+|          |              |                    |
+|          |              |                    |
+|          |              |                    |
