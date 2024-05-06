@@ -264,7 +264,11 @@ flowchart TD
 
 :pencil2: _Implement your client and include a few screenshots of the final version of the client to show that meets the requirements_
 
-![Landing page](static/landing.png)
+![Landing page](./static/landing.png)
+_Landing page before logging in._
+
+![Adding a new poll](./static/new_poll.png)
+_Adding a new poll._
 
 # Auxiliary Service
 
