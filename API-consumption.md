@@ -269,6 +269,15 @@ _Landing page before logging in._
 ![Adding a new poll](./static/new_poll.png)
 _Adding a new poll._
 
+![Polls](./static/polls.png)
+_List of available polls and creation link._
+
+![Votes](./static/poll_details.png)
+_Poll details and voting options._
+
+![User management](./static/user_management.png)
+_User management is protected via Strong Auth-Service._
+
 # Auxiliary Service
 
 ## Service description
