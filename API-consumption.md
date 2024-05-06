@@ -156,8 +156,6 @@ Available Polls:
 
 ### Admin
 
-### Polls
-
 ------------------------------------
  Home	Polls   _Admin_
 ------------------------------------
@@ -165,8 +163,8 @@ Users:
  - megatron95 (Delete)
  - drhoose (Delete)
 
+
 ### Creating a new poll
-### Polls
 
 ------------------------------------
  Home  _Polls_	Admin
@@ -290,9 +288,13 @@ You must provide a description of the service. You must clarify which are the go
 
 ---
 
-:pencil2: _Write your description here_
+Strong Auth-service is a flask application which provides yet another layer of security to protected routes. It runs separately from the Polls API in container and is controlled via HTTP requests.
 
----
+Administrators escalate user priviledges via POST requests to the Strong Auth-service.
+
+When users attempt user-management operations with the Polls API, the polls API authenticates the users id via GET request with the strong-auth service.
+
+If the user-id is priviledged, the API allows the operation to continue.
 
 ### Functional requirements
 
