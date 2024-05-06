@@ -392,7 +392,7 @@ sequenceDiagram
 |      **Task**      | **Student**  | **Estimated time** |
 | :----------------: | :----------: | :----------------: |
 | dev, documentation | Janne Kerola |         20         |
-|                    |              |                    |
+|  develop client    | Emilia Pyyny |         10         |
 |                    |              |                    |
 |                    |              |                    |
 |                    |              |                    |
