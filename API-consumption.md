@@ -60,9 +60,9 @@ You must provide a description of the application. You must clarify which are th
 
 ---
 
-:pencil2: _Write here your application description_
+The application is a service that provides anonymous and registered users the ability to vote on various polls. Registered users can create and modify poll topics and voteable items.
 
----
+## The API provides a interface for authorized users to manage polls and poll-items and persist them in a database. It also provides security mechanisms for privating polls and user-management, plus documentation for bot-developers.
 
 ### Functional requirements
 
@@ -80,7 +80,31 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 ---
 
-:pencil2: _Draw your diagram here including a discussion of use cases_
+```mermaid
+---
+title: Use-case diagram
+---
+flowchart LR
+	subgraph People
+	anon(Anonymous user)
+	auth(Authorized user)
+	str(Strongly authorized user)
+	end
+	subgraph System
+	user[User Resource]
+	poll[Poll Resource]
+	item[Item Resource]
+	end
+
+	anon --browses--> poll --includes-->item
+	anon --registers--> user
+
+	auth --creates--> poll
+	auth --creates--> item --extends-->poll
+	str --deletes-->user --includes--> poll
+
+
+```
 
 ---
 
@@ -101,7 +125,64 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-:pencil2: _Add your diagrams here_
+ASCII design documents and legend:
+
+- `>`: link
+- `[ text ]`: input field
+- `( text )`: button
+- `_text_`: active link
+
+```
+### Landing / Login
+------------------------------------
+_Home_	Polls	Admin
+------------------------------------
+Login
+[ username ] [ password ] (Login)
+
+>Register an account here
+
+
+### Polls
+
+------------------------------------
+ Home  _Polls_	Admin
+------------------------------------
+Available Polls:
+ - > My poll
+ - > Another poll
+
+> Create a new poll
+
+### Admin
+
+### Polls
+
+------------------------------------
+ Home	Polls   _Admin_
+------------------------------------
+Users:
+ - megatron95 (Delete)
+ - drhoose (Delete)
+
+### Creating a new poll
+### Polls
+
+------------------------------------
+ Home  _Polls_	Admin
+------------------------------------
+Poll:
+  [ poll title ]
+  [ poll description ]
+  expires in [ DD/MM/YY ]
+  private [x]
+
+Items:
+- [ item description ] (Delete)
+(New)
+
+(Create poll)
+```
 
 ---
 
@@ -121,7 +202,34 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 ---
 
-:pencil2: _Add your diagrams here_
+```mermaid
+---
+title: Screen sequence diagram
+---
+flowchart TD
+	land[Landing page]
+	polls[Polls page]
+	poll[Poll details page]
+	users[Users page]
+	reg[Register page]
+	npoll[New Poll]
+
+	land --auth-only--> users
+	land <--> polls
+	land <--> reg
+
+	reg --auth-only--> users
+	reg --> polls
+
+	polls --auth-only--> npoll
+	npoll --> land
+	npoll --auth-only--> users
+
+	polls --> poll
+	poll --> land
+	poll --auth-only--> users
+
+```
 
 ## Client implementation
 
@@ -156,7 +264,7 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 :pencil2: _Implement your client and include a few screenshots of the final version of the client to show that meets the requirements_
 
----
+![Landing page](static/landing.png)
 
 # Auxiliary Service
 
@@ -198,7 +306,33 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil2: _Put your diagram here_
+```mermaid
+---
+title: Strong auth example
+---
+sequenceDiagram
+	participant Admin
+	participant User
+	participant A as Polls API
+	participant S as Strong Auth-Service
+
+	Note over S,Admin: Admin allocates priviledged users
+	Admin ->> S: POST /users
+	S ->> Admin: 200 OK
+	Note over User, A: User attempts to access protected services
+	User ->> A: GET /users
+	A ->> S: GET /auth/<auth_user_id>
+	S ->> A: 200 OK / 404 NOT FOUND
+	A ->> User: List of users / Forbidden
+
+
+	note over User, A: User attempts to delete another user
+	User ->> A: DELETE /user/userId
+	A ->> S: GET /auth/<auth_user_id>
+	S ->> A: 200 OK / 404 NOT FOUND
+	A ->> User: 204 / Forbidden
+
+```
 
 ---
 
@@ -239,10 +373,10 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ## Resources allocation
 
-| **Task** | **Student** | **Estimated time** |
-| :------: | :---------: | :----------------: |
-|          |             |                    |
-|          |             |                    |
-|          |             |                    |
-|          |             |                    |
-|          |             |                    |
+|      **Task**      | **Student**  | **Estimated time** |
+| :----------------: | :----------: | :----------------: |
+| dev, documentation | Janne Kerola |         20         |
+|                    |              |                    |
+|                    |              |                    |
+|                    |              |                    |
+|                    |              |                    |
